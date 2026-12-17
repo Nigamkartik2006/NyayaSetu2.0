@@ -1,0 +1,10 @@
+// validation of data coming from front end;
+import {z} from "zod";
+export const registerSchema=z.object({
+      name: z.string().trim().min(2, "Name is too short"),
+
+    email: z.string().trim().email("Invalid email"),
+
+    password: z.string()
+        .min(8, "Password must be at least 8 characters"),
+})
