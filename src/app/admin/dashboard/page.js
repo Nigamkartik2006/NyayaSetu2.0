@@ -1,6 +1,8 @@
+
+import { Suspense } from "react";
 import { requireRole } from "@/lib/auth-guard";
 
-export default async function AdminDashboard() {
+async function AdminDashboardContent() {
   const user = await requireRole("ADMIN");
 
   return (
@@ -9,5 +11,13 @@ export default async function AdminDashboard() {
       <p>Welcome, {user.name}</p>
       <p>Role: {user.role}</p>
     </div>
+  );
+}
+
+export default function AdminDashboard() {
+  return (
+    <Suspense fallback={<p>Loading...</p>}>
+      <AdminDashboardContent />
+    </Suspense>
   );
 }

@@ -24,9 +24,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       async authorize(credentials) {
         const result = loginSchema.safeParse(credentials);
 
-        if (!result.success) {
-          return null;
-        }
+        if (!result.success) return null;
 
         const { email, password } = result.data;
 
@@ -36,18 +34,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           email: email.toLowerCase(),
         }).select("+passwordHash");
 
-        if (!user || !user.isActive) {
-          return null;
-        }
+        if (!user || !user.isActive) return null;
 
         const isPasswordValid = await bcrypt.compare(
           password,
           user.passwordHash
         );
 
-        if (!isPasswordValid) {
-          return null;
-        }
+        if (!isPasswordValid) return null;
 
         return {
           id: user._id.toString(),
@@ -63,22 +57,26 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   session: {
     strategy: "jwt",
   },
-  callbacks:{
-    async jwt({token,user}){
-        if(user){
-            token.id=user.id;
-            token.role=user.role;
-             token.institutionId = user.institutionId;
-        }
-        return token;
+
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+        token.role = user.role;
+        token.institutionId = user.institutionId;
+      }
+
+      return token;
     },
-    async session({session,token}){
-        if(token.user){
-             session.user.id = token.id;
+
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.id = token.id;
         session.user.role = token.role;
         session.user.institutionId = token.institutionId;
-        }
-        return token;
-    }
-  }
+      }
+
+      return session;
+    },
+  },
 });

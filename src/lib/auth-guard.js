@@ -3,17 +3,17 @@ import { redirect } from "next/navigation";
 
 export async function requireAuth(){
     const session=await auth()
-    if(!session.user){
+    if(!session?.user){
         redirect("/api/auth/signin")
     }
     return session.user;
 }
-export async function requireRoll(allowedRole){
-    const user=requireAuth();
+export async function requireRole(allowedRoles){
+    const user=await requireAuth();
      const roles = Array.isArray(allowedRoles)
     ? allowedRoles
     : [allowedRoles];
-    if(!roles.include(user.role)){
+    if(!roles.includes(user.role)){
         redirect("/unauthorized");
     }
     return user;
