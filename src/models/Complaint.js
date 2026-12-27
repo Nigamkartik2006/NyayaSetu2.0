@@ -55,30 +55,35 @@ const complaintSchema=new Schema({
       default: null,
     },
     
+ 
 evidence: [
   {
-    fileUrl: {
+    publicId: {
       type: String,
       required: true,
     },
-
+    resourceType: {
+      type: String,
+      enum: ["image", "video", "raw"],
+      required: true,
+    },
     fileType: {
       type: String,
       enum: ["IMAGE", "VIDEO", "DOCUMENT"],
       required: true,
     },
-
     fileName: {
       type: String,
       required: true,
     },
-
+    format: { type: String, required: true },
     uploadedAt: {
       type: Date,
       default: Date.now,
     },
   },
 ],
+
 
 
 },{timestamps:true})

@@ -1,13 +1,18 @@
-import { requireRole } from "@/lib/auth-guard";
 
-export default async function OfficialDashboard() {
+import { Suspense } from "react";
+import { requireRole } from "@/lib/auth-guard";
+import OfficialDashboardClient from "../components/OfficialDashboardClient";
+
+async function OfficialDashboardContent() {
   const user = await requireRole("OFFICIAL");
 
+  return <OfficialDashboardClient user={user} />;
+}
+
+export default function OfficialDashboard() {
   return (
-    <div>
-      <h1>Official Dashboard</h1>
-      <p>Welcome, {user.name}</p>
-      <p>Role: {user.role}</p>
-    </div>
+    <Suspense fallback={<p>Loading...</p>}>
+      <OfficialDashboardContent />
+    </Suspense>
   );
 }
